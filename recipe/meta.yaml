@@ -21,7 +21,7 @@ requirements:
     - click
     - pip
   run:
-    - python python >={{ python_min }}
+    - python >={{ python_min }}
     - pygments >=2.9
     - mathics3-scanner >=10.0.0
     - click
