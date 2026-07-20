@@ -1,13 +1,12 @@
-{% set name = "mathics_pygments" %}
-{% set version = "1.0.4" %}
+{% set version = "10.0.0" %}
 
 package:
-  name: {{ name|lower }}
+  name: mathics3-pygments
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/mathics_pygments-{{ version }}.tar.gz
-  sha256: 694a2fdaf61eb60068f3dc83385a5eedb2ce9c0444b73603e8d20387586c4fc5
+  url: https://pypi.org/packages/source/m/mathics3-pygments/mathics3_pygments-{{ version }}.tar.gz
+  sha256: 4a4ea7787fef9f5f086b4bd900b3a7ca5c8f083e9e4619b8864edc0514994255
 
 build:
   noarch: python
@@ -16,15 +15,16 @@ build:
 
 requirements:
   host:
-    - python {{ python_min }}
-    - pip
+    - python >=3.11
     - setuptools >=70.0.0
-    - PyYAML
+    - pyyaml
     - click
+    - pip
   run:
-    - python >={{ python_min }}
-    - pygments >=2.9.0
-    - mathics-scanner >=1.3.0
+    - python >=3.11
+    - pygments >=2.9
+    - mathics3-scanner >=10.0.0
+    - click
 
 test:
   imports:
@@ -32,15 +32,16 @@ test:
   commands:
     - pip check
   requires:
-    - python {{ python_min }}
     - pip
+    - python
 
 about:
-  home: http://github.com/Mathics3/mathics-pygments/
-  summary: Mathematica/Wolfram Language Lexer for Pygments
+  home: https://mathics.org/
+  summary: Mathics3/Mathematica/Wolfram Language Lexer for Pygments
   license: MIT
   license_file: LICENSE
 
 extra:
   recipe-maintainers:
     - mmatera
+    - rocky
